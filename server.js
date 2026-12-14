@@ -42,7 +42,7 @@ if(demoMode){
     for(const c of attendanceDb.prepare('SELECT id FROM classes').all())enroll.run(demoId,c.id);
   }
 }
-const cookieHeader=(token,clear=false)=>`attendly_session=${clear?'':token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${clear?0:86400}${process.env.NODE_ENV==='production'?' ; Secure':''}`;
+const cookieHeader=(token,clear=false)=>`attendly_session=${clear?'':token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${clear?0:86400}${process.env.NODE_ENV==='production'?'; Secure':''}`;
 function auth(req){const raw=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('attendly_session='));const token=raw?.slice('attendly_session='.length);return token?tokens.get(token):null;}
 function requireRole(req,res,roles){const user=auth(req);if(!user){fail(res,401,'Please sign in again.');return null;}if(roles&&!roles.includes(user.role)){fail(res,403,'This account does not have access to that action.');return null;}return user;}
 async function body(req){let value='';for await(const chunk of req){value+=chunk;if(value.length>3_000_000)throw new Error('Request is too large.');}if(req.headers['content-type']?.includes('text/csv'))return{csv:value};return value?JSON.parse(value):{};}
