@@ -1,0 +1,10 @@
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
+node_modules/
+npm-debug.log*
+server*.log

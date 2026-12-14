@@ -1,0 +1,17 @@
+.student-only{display:none!important}
+.student-view .student-only{display:inline-flex!important}
+.student-view .nav-link[data-page="classes"],.student-view .nav-link[data-page="reports"]{display:none}
+.student-view #page-classes,.student-view #page-reports{display:none!important}
+.student-view .risk-dots{display:none}
+.student-view .faculty-only{display:none!important}
+.attendance-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.attendance-controls .field-input{width:auto;height:31px;font-size:9px;padding:0 8px}
+.attendance-controls input[type=date]{width:137px}
+.attendance-controls select{max-width:150px}
+.status-absent,.status-present{font-size:9px;padding:4px 7px;border-radius:5px}
+.status-absent{color:#c5676d;background:#fff0f1}
+.status-present{color:#328b64;background:#eaf7f0}
+.auth-setup-copy{font-size:10px;line-height:1.6;color:#777782;background:#f8f7fc;border-radius:8px;padding:10px 11px;margin:12px 0}
+.import-card{margin-top:10px!important}
+.import-card code{font-size:9px;background:#f3f2f7;padding:2px 4px;border-radius:3px}
+@media(max-width:540px){.attendance-controls{justify-content:flex-start;width:100%}.attendance-controls .field-input{flex:1;min-width:100px}.attendance-controls input[type=date]{width:120px}.attendance-controls select{max-width:130px}.attendance-controls .button{flex:1}}
